@@ -71,6 +71,7 @@ export type AdminResourceType =
 export type AdminMonthlyQuestion = {
   id: string;
   title: string;
+  quote?: string;
   openingReflection: string;
   questionText: string;
   guidance: string;
@@ -258,6 +259,7 @@ export type ContentAssignmentInput = {
 
 export type MonthlyQuestionValues = {
   title: string;
+  quote?: string;
   openingReflection: string;
   questionText: string;
   guidance: string;
@@ -342,6 +344,7 @@ type MonthlyQuestionRow = {
   id: string;
   content_item_id: string;
   title: string | null;
+  quote: string | null;
   opening_reflection: string | null;
   question_text: string | null;
   guidance: string | null;
@@ -458,7 +461,7 @@ type CommunicationNewsletterSectionRow = {
 type ContentAssignmentRow = ResolvedCanonicalAssignment;
 
 const monthlyQuestionSelect =
-  "id,content_item_id,title,opening_reflection,question_text,guidance,discussion_prompts,status,category,theme,question_number,author_profile_id,author_name,published_at,created_at,updated_at";
+  "id,content_item_id,title,quote,opening_reflection,question_text,guidance,discussion_prompts,status,category,theme,question_number,author_profile_id,author_name,published_at,created_at,updated_at";
 
 export async function fetchAdminContentStudio(): Promise<AdminContentStudioPayload> {
   const [monthlyQuestions, resources, trainings, communications, communicationSenders, assignments] = await Promise.all([
@@ -562,6 +565,7 @@ export async function createAdminMonthlyQuestion(
     .from("monthly_questions")
     .insert({
       title: cleaned.title,
+      quote: cleaned.quote || null,
       opening_reflection: cleaned.openingReflection || null,
       question_text: cleaned.questionText,
       guidance: cleaned.guidance || null,
@@ -596,6 +600,7 @@ export async function updateAdminMonthlyQuestion(
     .from("monthly_questions")
     .update({
       title: cleaned.title,
+      quote: cleaned.quote || null,
       opening_reflection: cleaned.openingReflection || null,
       question_text: cleaned.questionText,
       guidance: cleaned.guidance || null,
@@ -676,6 +681,7 @@ export async function duplicateAdminMonthlyQuestion(
     .from("monthly_questions")
     .insert({
       title: `${row.title || "Monthly Question"} Copy`,
+      quote: row.quote,
       opening_reflection: row.opening_reflection,
       question_text: row.question_text,
       guidance: row.guidance,
@@ -1632,6 +1638,7 @@ function mapMonthlyQuestion(
   return {
     id: row.id,
     title: row.title || "Untitled monthly question",
+    quote: row.quote || "",
     openingReflection: row.opening_reflection || "",
     questionText: row.question_text || "",
     guidance: row.guidance || "",
@@ -1789,6 +1796,7 @@ function cleanMonthlyQuestion(values: MonthlyQuestionValues) {
 
   return {
     title,
+    quote: trimText(values.quote).slice(0, 3200),
     openingReflection: trimText(values.openingReflection).slice(0, 3200),
     questionText,
     guidance: trimText(values.guidance).slice(0, 3200),

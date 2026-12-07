@@ -1683,7 +1683,8 @@ function MonthlyQuestionReadOnlyContent({
           {question.questionNumber}
         </span>
       )}
-      {question.openingReflection && <p>{question.openingReflection}</p>}
+      {question.quote && <blockquote className="monthly-question-quote"><em>{question.quote}</em></blockquote>}
+      {question.openingReflection && <p className="monthly-question-opening-reflection">{question.openingReflection}</p>}
       <blockquote>{question.questionText}</blockquote>
       {question.guidance && <p>{question.guidance}</p>}
       {question.discussionPrompts.length > 0 && (

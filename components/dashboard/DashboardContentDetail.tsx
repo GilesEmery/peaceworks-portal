@@ -280,7 +280,8 @@ function MonthlyQuestionDetail({
           {question.coachIntroduction}
         </p>
       )}
-      {question.openingReflection && <p>{question.openingReflection}</p>}
+      {question.quote && <blockquote className="monthly-question-quote"><em>{question.quote}</em></blockquote>}
+      {question.openingReflection && <p className="monthly-question-opening-reflection">{question.openingReflection}</p>}
       <blockquote className="dashboard-detail-question">
         {question.question}
       </blockquote>

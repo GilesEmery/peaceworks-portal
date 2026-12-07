@@ -175,8 +175,9 @@ export default function CircleDashboard() {
                     <h2>{question.question}</h2>
                     {question.authorName && <p className="content-byline">By {question.authorName}</p>}
                     {question.coachIntroduction && <p>{question.coachIntroduction}</p>}
+                    {question.quote && <blockquote className="monthly-question-quote"><em>{question.quote}</em></blockquote>}
                     {question.openingReflection && (
-                      <p className={styles.supportingCopy}>{question.openingReflection}</p>
+                      <p className={`${styles.supportingCopy} monthly-question-opening-reflection`}>{question.openingReflection}</p>
                     )}
                     {question.hasReflection && (
                       <p className={styles.reflectionState}>

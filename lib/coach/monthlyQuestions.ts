@@ -30,6 +30,7 @@ export type MonthlyQuestionStatus = "draft" | "published" | "archived";
 export type CoachMonthlyQuestion = {
   id: string;
   title: string;
+  quote?: string;
   openingReflection: string;
   questionText: string;
   guidance: string;
@@ -92,6 +93,7 @@ export type CoachMonthlyQuestionAssignmentInput = {
 
 export type CoachMonthlyQuestionInput = {
   title: string;
+  quote?: string;
   openingReflection: string;
   questionText: string;
   guidance: string;
@@ -104,6 +106,7 @@ export type MemberMonthlyQuestion = {
   id: string;
   circle: CoachMonthlyQuestionCircle;
   title: string;
+  quote?: string;
   openingReflection: string;
   questionText: string;
   guidance: string;
@@ -119,6 +122,7 @@ type MonthlyQuestionRow = {
   id: string;
   content_item_id: string;
   title: string | null;
+  quote: string | null;
   opening_reflection: string | null;
   question_text: string | null;
   guidance: string | null;
@@ -223,6 +227,7 @@ export async function createCoachMonthlyQuestion(
     .from("monthly_questions")
     .insert({
       title: cleaned.title || null,
+      quote: cleaned.quote || null,
       opening_reflection: cleaned.openingReflection || null,
       question_text: cleaned.questionText,
       guidance: cleaned.guidance || null,
@@ -290,6 +295,7 @@ export async function updateCoachMonthlyQuestion(
     .from("monthly_questions")
     .update({
       title: cleaned.title || null,
+      quote: cleaned.quote || null,
       opening_reflection: cleaned.openingReflection || null,
       question_text: cleaned.questionText,
       guidance: cleaned.guidance || null,
@@ -430,6 +436,7 @@ export async function duplicateCoachMonthlyQuestion(
 
   return createCoachMonthlyQuestion(auth, {
     title: existing.title ? `${existing.title} Copy` : "",
+    quote: existing.quote || "",
     openingReflection: existing.opening_reflection || "",
     questionText: existing.question_text || "",
     guidance: existing.guidance || "",
@@ -648,7 +655,7 @@ export async function fetchMemberMonthlyQuestions(request: Request) {
 }
 
 const monthlyQuestionSelect =
-  "id, content_item_id, title, opening_reflection, question_text, guidance, discussion_prompts, status, category, theme, question_number, published_at, created_by, updated_by, created_at, updated_at";
+  "id, content_item_id, title, quote, opening_reflection, question_text, guidance, discussion_prompts, status, category, theme, question_number, published_at, created_by, updated_by, created_at, updated_at";
 const monthlyQuestionAssignmentSelect =
   "id, monthly_question_id, circle_id, assigned_by, assigned_at, created_at, assignment_status, visible_from, archived_at, coach_introduction, question_month, question_year";
 
@@ -940,6 +947,7 @@ function cleanMonthlyQuestionInput(
   requireCircle: boolean
 ) {
   const title = cleanText(values.title, maxTitleLength);
+  const quote = cleanText(values.quote, maxReflectionLength);
   const openingReflection = cleanText(values.openingReflection, maxReflectionLength);
   const questionText = cleanText(values.questionText, maxQuestionLength);
   const guidance = cleanText(values.guidance, maxGuidanceLength);
@@ -979,6 +987,7 @@ function cleanMonthlyQuestionInput(
   return {
     ok: true as const,
     title,
+    quote,
     openingReflection,
     questionText,
     guidance,
@@ -1042,6 +1051,7 @@ function mapCoachMonthlyQuestion(
   return {
     id: row.id,
     title: row.title || "",
+    quote: row.quote || "",
     openingReflection: row.opening_reflection || "",
     questionText: row.question_text || "",
     guidance: row.guidance || "",
@@ -1122,6 +1132,7 @@ function mapMemberMonthlyQuestion(
       status: circle?.status || "",
     },
     title: row.title || "",
+    quote: row.quote || "",
     openingReflection: row.opening_reflection || "",
     questionText: row.question_text || "",
     guidance: row.guidance || "",

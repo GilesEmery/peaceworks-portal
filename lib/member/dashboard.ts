@@ -35,6 +35,7 @@ export type DashboardMonthlyQuestion = {
   title: string;
   theme: string;
   question: string;
+  quote: string;
   openingReflection: string;
   discussionPrompts: string[];
   guidance: string;
@@ -667,7 +668,7 @@ async function resolveDashboardContent(
         ? supabase
             .from("monthly_questions")
             .select(
-              "id,content_item_id,title,theme,question_text,opening_reflection,discussion_prompts,guidance,category,question_number,author_name,status"
+              "id,content_item_id,title,theme,question_text,quote,opening_reflection,discussion_prompts,guidance,category,question_number,author_name,status"
             )
             .in(
               "content_item_id",
@@ -781,6 +782,7 @@ async function resolveDashboardContent(
         title: row.title || "",
         theme: row.theme || "",
         question: row.question_text || "",
+        quote: row.quote || "",
         openingReflection: row.opening_reflection || "",
         discussionPrompts: normalizeStrings(row.discussion_prompts),
         guidance: row.guidance || "",

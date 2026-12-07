@@ -9102,3 +9102,18 @@ a {
 .flipbook-admin-option input { accent-color: #315d45; width: 19px; height: 19px; flex: none; margin-top: 3px; }
 .flipbook-admin-option span { display: grid; gap: 5px; }
 .flipbook-admin-option small, .resource-reader-hint { color: #496557; font-size: .91rem; line-height: 1.4; }
+
+/* Keep the quotation distinct from the opening statement and main question. */
+blockquote.monthly-question-quote {
+  margin: 1.25rem 0;
+  padding: 1rem 1.25rem;
+  border-left: 3px solid #91aa91;
+  background: #f1f4ef;
+  font-size: inherit;
+  font-style: italic;
+  white-space: pre-wrap;
+}
+
+.monthly-question-opening-reflection {
+  white-space: pre-wrap;
+}

@@ -20,7 +20,8 @@ export default function MonthlyQuestionsDisplay({
         <article className="monthly-question-member-card portal-card" key={`${question.circle.id}-${question.id}`}>
           <span className="card-label">{question.circle.name}</span>
           <h2>{question.title || "This Month's Question"}</h2>
-          {question.openingReflection && <p>{question.openingReflection}</p>}
+          {question.quote && <blockquote className="monthly-question-quote"><em>{question.quote}</em></blockquote>}
+          {question.openingReflection && <p className="monthly-question-opening-reflection">{question.openingReflection}</p>}
           <blockquote>{question.questionText}</blockquote>
           {question.guidance && <p>{question.guidance}</p>}
           {question.discussionPrompts.length > 0 && (

@@ -119,6 +119,7 @@ type AdminSection = {
 type AdminMonthlyQuestion = {
   id: string;
   title: string;
+  quote?: string;
   openingReflection: string;
   questionText: string;
   guidance: string;
@@ -1910,6 +1911,7 @@ function MonthlyQuestionLibrary({
     category: "",
     theme: "",
     questionNumber: "",
+    quote: "",
     openingReflection: "",
     questionText: "",
     guidance: "",
@@ -1946,6 +1948,7 @@ function MonthlyQuestionLibrary({
       category: question.category,
       theme: question.theme,
       questionNumber: question.questionNumber,
+      quote: question.quote || "",
       openingReflection: question.openingReflection,
       questionText: question.questionText,
       guidance: question.guidance,
@@ -1970,6 +1973,7 @@ function MonthlyQuestionLibrary({
           category: form.category,
           theme: form.theme,
           questionNumber: form.questionNumber,
+          quote: form.quote,
           openingReflection: form.openingReflection,
           questionText: form.questionText,
           guidance: form.guidance,
@@ -2037,6 +2041,7 @@ function MonthlyQuestionLibrary({
               setForm({ ...form, questionNumber })
             }
           />
+          <ContentTextarea label="Quote (optional, include attribution)" value={form.quote} onChange={(quote) => setForm({ ...form, quote })} />
           <ContentTextarea label="Opening Reflection" value={form.openingReflection} onChange={(openingReflection) => setForm({ ...form, openingReflection })} />
           <ContentTextarea label="Question" value={form.questionText} onChange={(questionText) => setForm({ ...form, questionText })} />
           <ContentTextarea label="Guidance" value={form.guidance} onChange={(guidance) => setForm({ ...form, guidance })} />
